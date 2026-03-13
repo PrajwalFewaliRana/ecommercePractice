@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Product,Category,Cart,CartItem
+from django.contrib.auth.models import User
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -30,3 +31,35 @@ class CartSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cart
         fields = '__all__'
+        
+        
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields =['id','username','email']
+        
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only = True)
+    password2 = serializers.CharField(write_only = True)
+    
+    class Meta:
+        model = User
+        fields = ['username','email','password','password2']
+        
+    
+    #this method calls automatically when in View we use if serializer.is_valid()
+    #since drf has default validation system for only email and charfield but not checking password twice
+    def validate(self,data):
+        if data['password']!=data['password2']:
+            raise serializers.ValidataionError("Passwords do not match.")
+        return data
+    
+    def create(self,validated_data):
+        username =validated_data['username']
+        email = validated_data.get('email','')
+        password = validated_data['password']
+        user = User.objects.create_user(username=username,email=email,password=password)
+        return user
+    
+    
+        
