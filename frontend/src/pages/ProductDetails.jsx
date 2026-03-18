@@ -8,7 +8,7 @@ const ProductDetails = () => {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const {addToCart}= useCart()
+  const { addToCart } = useCart();
 
   useEffect(() => {
     fetch(`${BASEURL}/api/products/${id}/`)
@@ -37,6 +37,13 @@ const ProductDetails = () => {
   if (!product) {
     return <div>No product found</div>;
   }
+  const handleAddToCart = () => {
+    if (!localStorage.getItem("access_token")) {
+      window.location.href("/login");
+    }
+    addToCart(product.id)
+    console.log("product added")
+  };
   return (
     <div className="min-h-screen bg-gray-100 flex justify-center items-center py-10">
       <div className="bg-white shadow-lg rounded-2xl p-8 max-w-3xl w-full">
@@ -54,7 +61,10 @@ const ProductDetails = () => {
             <p className="text-2xl font-semibold text-green-600 mb-6">
               {product.price}
             </p>
-            <button onClick={()=>addToCart(product.id)} className="bg-blue-600 text-white px-6 py-2 rouonded-lg hover:bg-blue-700 transition">
+            <button
+              onClick={handleAddToCart}
+              className="bg-blue-600 text-white px-6 py-2 rouonded-lg hover:bg-blue-700 transition"
+            >
               Add to Cart 🛒
             </button>
 

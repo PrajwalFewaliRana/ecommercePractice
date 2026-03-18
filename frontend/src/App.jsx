@@ -1,11 +1,12 @@
-
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import CartPage from "./pages/CartPage";
 import Navbar from "./components/Navbar";
 import ProductList from "./pages/ProductList";
 import ProductDetails from "./pages/ProductDetails";
 import CheckoutPage from "./pages/CheckoutPage";
-
+import PrivateRouter from "./components/PrivateRouter";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 
 function App() {
   return (
@@ -15,7 +16,11 @@ function App() {
         <Route path="/" element={<ProductList />} />
         <Route path="/product/:id/" element={<ProductDetails />} />
         <Route path="/cart" element={<CartPage />} />
-        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route element={<PrivateRouter />}>
+          <Route path="/checkout" element={<CheckoutPage />} />
+        </Route>
+        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
     </Router>
   );
